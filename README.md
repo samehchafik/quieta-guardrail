@@ -3,10 +3,19 @@
 Use [Quieta](https://quieta.ai) — **on-device PII anonymization** — through the
 [`any-guardrail`](https://github.com/mozilla-ai/any-guardrail) interface.
 
-`quieta-guardrail` is a thin, open-source Python wrapper. It talks to a local
-Quieta server that does the actual anonymization on your machine (your data never
-leaves your device). The engine is distributed separately; this library only
-speaks to it — and, if it is not running, tells you where to download it.
+`quieta-guardrail` is a thin, open-source Python wrapper **around
+`quieta-server`** — the local Quieta engine that does the actual anonymization on
+your machine (your data never leaves your device). This library does not contain
+the engine; it only speaks to `quieta-server` over its local MCP endpoint.
+
+`quieta-server` is distributed separately. If it is not running, the library
+does not fail silently: it points you to the right download for your platform.
+The quickest way to check and get that link is the built-in status command:
+
+```bash
+quieta-guardrail status
+# → "Quieta server is not running. Download the latest version for macos/arm: https://…"
+```
 
 ```python
 from quieta_guardrail import Quieta
@@ -29,16 +38,11 @@ alongside any other `any-guardrail` provider.
 pip install quieta-guardrail
 ```
 
-You also need the **Quieta server** running locally. If it is not, the library
-logs a localized message with the download link for your platform:
-
-```bash
-quieta-guardrail status
-# → "Quieta server is not running. Download the latest version for macos/arm: https://…"
-```
-
-The server is available as a signed macOS `.pkg`, a Linux `.tar.gz`, and (soon)
-a Windows installer. See <https://download.quieta.ai/mcp/>.
+You also need **`quieta-server`** running locally (it is what actually
+anonymizes). Run `quieta-guardrail status` (see above) to check it and to get the
+download link for your platform. `quieta-server` ships as a signed macOS `.pkg`,
+a Linux `.tar.gz`, and (soon) a Windows installer — index at
+<https://download.quieta.ai/mcp/>.
 
 ## How it behaves
 
