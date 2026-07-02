@@ -1,0 +1,23 @@
+{
+  "name": "Quieta-Server",
+  "builds": [
+    {
+      "platform": "macos",
+      "architecture": "arm",
+      "version": "2.1.11",
+      "url": "https://download.quieta.ai/mcp/quieta-server-2.1.11-macos-arm64.pkg",
+      "kind": "pkg",
+      "size": 127505964,
+      "sha256": null
+    },
+    {
+      "platform": "linux",
+      "architecture": "x64",
+      "version": "2.1.11",
+      "url": "https://download.quieta.ai/mcp/quieta-server-2.1.11-linux-x64.tar.gz",
+      "kind": "tar.gz",
+      "size": 1082059444,
+      "sha256": null
+    }
+  ]
+}

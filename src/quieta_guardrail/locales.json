@@ -1,0 +1,26 @@
+{
+  "en": {
+    "server_not_running": "Quieta server is not running. Download the latest version for {platform}: {url}",
+    "platform_not_ready": "Sorry, Quieta is not ready for your platform yet ({platform}).",
+    "manifest_unreachable": "Quieta server is not running, and the download info could not be fetched ({error}).",
+    "server_ok": "Quieta server is running.",
+    "doctor_platform": "Detected platform: {platform}",
+    "doctor_download": "Download URL: {url}"
+  },
+  "fr": {
+    "server_not_running": "Le serveur Quieta n'est pas lancé. Téléchargez la dernière version pour {platform} : {url}",
+    "platform_not_ready": "Désolé, Quieta n'est pas encore prêt pour votre plateforme ({platform}).",
+    "manifest_unreachable": "Le serveur Quieta n'est pas lancé, et impossible de récupérer les infos de téléchargement ({error}).",
+    "server_ok": "Le serveur Quieta est lancé.",
+    "doctor_platform": "Plateforme détectée : {platform}",
+    "doctor_download": "Lien de téléchargement : {url}"
+  },
+  "es": {
+    "server_not_running": "El servidor Quieta no está en ejecución. Descargue la última versión para {platform}: {url}",
+    "platform_not_ready": "Lo sentimos, Quieta aún no está disponible para su plataforma ({platform}).",
+    "manifest_unreachable": "El servidor Quieta no está en ejecución y no se pudo obtener la información de descarga ({error}).",
+    "server_ok": "El servidor Quieta está en ejecución.",
+    "doctor_platform": "Plataforma detectada: {platform}",
+    "doctor_download": "Enlace de descarga: {url}"
+  }
+}

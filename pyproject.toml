@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quieta-guardrail"
+version = "0.1.0"
+description = "Quieta (on-device PII anonymization) as an any-guardrail guardrail"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Quieta" }]
+keywords = ["guardrail", "pii", "anonymization", "llm", "any-guardrail"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+]
+
+# any-guardrail provides the types (GuardrailOutput...) and the Guardrail base class.
+# The engine itself is NOT a pip dependency: it is a separate local Quieta server
+# that this library talks to (and guides you to download if it is not running).
+dependencies = [
+    "any-guardrail>=0.1",
+]
+
+[project.urls]
+Homepage = "https://quieta.ai"
+Repository = "https://github.com/samehchafik/quieta-guardrail"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+quieta-guardrail = "quieta_guardrail.cli:main"
+
+# Point d'entrée pour une future découverte par plugin côté any-guardrail
+# (inerte tant qu'any-guardrail ne lit pas ce groupe ; voir README §intégration).
+[project.entry-points."any_guardrail.guardrails"]
+quieta = "quieta_guardrail.adapter:Quieta"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quieta_guardrail"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
