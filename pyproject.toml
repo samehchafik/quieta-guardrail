@@ -27,7 +27,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://quieta.ai"
-Repository = "https://github.com/samehchafik/quieta-guardrail"
+Repository = "https://github.com/quieta-ai/quieta-guardrail"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
